@@ -47,7 +47,13 @@ python scripts/build_data.py --source-dir source_data --out-dir data
 
 The trend chart keeps the 2020 method break visible and does not draw a connecting line across it. Substate data are 2021–2023 and state estimates are primarily 2023–2024; those periods are not combined as if they were a single release.
 
-The Iowa region map uses the seven Iowa polygons in `data/iowa_regions.geojson`, carried over from the existing dashboard’s geography asset. The official SAMHSA national shapefile is 61.58 MB; this repository keeps only Iowa’s compact geometry needed for the map. SAMHSA documents the boundary release on its [2021–2023 substate release page](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases/2021-2023).
+The Iowa region map uses the seven Iowa polygons extracted from SAMHSA’s 2021–2023 national substate shapefile. The official archive is 61.58 MB; this repository keeps the Iowa GeoJSON subset needed for the map. SAMHSA documents the boundary file and attributes on its [shapefile description page](https://www.samhsa.gov/data/sites/default/files/reports/rpt56951/2023-sae-sub-region-shape-file/2023-sae-sub-region-shape-file.htm) and [2021–2023 substate release page](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases/2021-2023).
+
+To regenerate the Iowa-only GeoJSON from the downloaded archive, extract the shapefile components and run GDAL’s `ogr2ogr`:
+
+```bash
+ogr2ogr -f GeoJSON -where "ST='IA'" -select ST,ST_NAME,ST_FIPS,SR_NAME -t_srs EPSG:4326 data/iowa_regions.geojson SubstateRegionData212223.shp
+```
 
 ## Recovery estimate status
 
