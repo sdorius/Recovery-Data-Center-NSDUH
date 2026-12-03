@@ -1,0 +1,4 @@
+source_data/
+__pycache__/
+*.pyc
+*.tmp
