@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "trends.html",
+    "href": "trends.html",
+    "title": "Trends",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    2002–2024\n    Two decades of change\n    Blue is Iowa, gray is the nation. Breaks in a line mean SAMHSA changed how it asks or measures, so the pieces cannot be joined. The biggest break came in 2020, when the survey moved partly online.\n    State SAE two-year pooled estimates plotted at the second year (2002–2003 → 2003). Segments: 1999–2019 series; DSM-IV → DSM-5 and binge-definition changes (2015); 2021–2024 series after the 2020 mode change (not comparable with earlier years). Band: Iowa 95% credible interval.\n  \n  \n    Iowa\n    Iowa 95% interval\n    United States\n    No comparable data (2020)"
+  },
+  {
+    "objectID": "regions.html",
+    "href": "regions.html",
+    "title": "Regions & Gaps",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    Iowa's seven substate regions\n    Inside Iowa\n    SAMHSA splits Iowa into seven regions. For most measures the regions look alike: the survey is too small to tell them apart. That is itself a finding, and a reason for local data.\n    2021–2023 pooled substate small area estimates with 95% credible intervals. Of 1,092 pairwise comparisons among Iowa's regions and the state, 16 are significant (p &lt; .05), all for tobacco, underage alcohol, or illicit drug use.\n  \n  Measure \n  \n    \n      Map\n      \n      \n    \n    \n      Regions compared with Iowa\n      \n      \n    \n  \n\n  \n    What NSDUH cannot tell us\n    Gaps a Recovery Data Center would fill\n    The national survey is a strong baseline for need, but it says little about recovery itself, and almost nothing below the state level.\n  \n  \n  \n    Recovery is more common outside big cities\n    Adults who ever had a substance use problem and now consider themselves in recovery, United States, 2022–2024. Iowa's own estimate (DAS) shown for reference; it is not broken down by urbanicity."
+  },
+  {
+    "objectID": "continuum.html",
+    "href": "continuum.html",
+    "title": "Continuum",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    All measures\n    From prevention to recovery\n    Each row is one measure. The blue dot is Iowa, the gray tick is the nation. A label tells you whether Iowa is really different from the U.S., or whether the gap could be chance.\n    Iowa estimate with its 95% Bayesian credible interval (bar) against the U.S. direct estimate (tick), 2023–2024 pooled unless noted (treatment: 2024 only). \"Higher\" and \"lower\" mean SAMHSA's published p value for Iowa vs U.S. is below .05. Each row has its own scale.\n  \n  \n    Age group\n      \n        Headline\n        12–17\n        18–25\n        26+\n      \n    \n    \n      Iowa (95% interval as bar)\n      United States"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    About this prototype\n    How the dashboard is built\n    A working prototype for the Recovery Data Center website. It uses only published, aggregate estimates, and it rebuilds from SAMHSA's own files with one command.\n  \n  \n    \n      Data\n      \n        State estimates: NSDUH 2023–2024 State Prevalence Estimates (small area estimates), percent, totals, and pairwise p-value workbooks. Treatment measures are 2024 only.\n        Regions: NSDUH 2021–2023 Substate Region Estimates and SAMHSA's region boundaries.\n        Trends: NSDUH state SAE files, 1999–2019 and 2021–2024.\n        Recovery: SAMHSA's Data Analysis System (DAS), 2023–2024 restricted file, and the NSDUH Population Spotlight Report on recovery (Vol. 1, No. 9).\n      \n      Reading the numbers\n      \n        State and regional numbers are model-based estimates. The interval shows the range the true value likely falls in (95%).\n        \"Higher\" or \"lower\" than the U.S. or Iowa means SAMHSA's published test gives p &lt; .05. Otherwise the difference could be chance.\n        Counts of people are rounded to the nearest 5,000 (1,000 under 100,000).\n      \n    \n    \n      Pipeline\n      Modeled on the UMIS Malaria Explorer. R reads the SAMHSA workbooks, checks them, and writes small JSON files that a static Quarto site reads.\n      \n\n\n\nStep\nDoes\n\n\n\n\n00_config.R\nPaths and settings\n\n\n01_read_sae.R\nReads state, totals, p-value, and substate workbooks\n\n\n02_measures.R\nMeasure typology from the project inventory\n\n\n03_build.R\nStates, regions, trends, recovery\n\n\n04_validate.R\nStops the build if R differs from the Stata extraction or the inventory\n\n\n05_export.R\nRounded JSON for the site\n\n\n\n\n      \n      Limits\n      NSDUH misses people in jails, prisons, and residential treatment, and people experiencing homelessness outside shelters. Opioid measures exclude illegally made fentanyl. See Regions & Gaps.\n    \n  \n  Prototype prepared by the Public Science Collaborative, Iowa State University. Not an official SAMHSA product."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Overview",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    \n      Iowa · Prevention to recovery\n      Understanding substance use, need, and recovery in Iowa\n      Loading…\n      \n    \n    \n      What this prototype shows\n      Every number here is a published estimate from SAMHSA's National Survey on Drug Use and Health (NSDUH). The pipeline reads SAMHSA's files, checks them against our own Stata extraction, and rebuilds the site in about a minute.\n      Use Plain for the headline story, or Technical for intervals, p values, ages, and table numbers.\n    \n  \n\n  \n\n  \n    \n      The continuum, one number at each step\n      From how risky people think substances are, to who uses, who needs help, who gets it, and who recovers.\n      Headline age group for each measure; Iowa compared with the U.S. using SAMHSA's published p values (α = .05). Recovery comes from SAMHSA's DAS, not the SAE tables.\n    \n    \n  \n\n  \n    ContinuumAll 39 state measures, grouped from prevention to recovery, with Iowa against the U.S.Explore measures →\n    Iowa vs StatesMap and rank every state on any measure and age group, and see which states really differ from Iowa.Compare states →\n    TrendsTwo decades of Iowa estimates beside the U.S., with the 2020 method change marked.See trends →\n    Regions & GapsIowa's seven substate regions, and what NSDUH cannot tell us about recovery.Regions and gaps →\n    About the dataSources, methods, display rules, and the validation that runs on every rebuild.Read more →\n    Coming nextTreatment admissions (TEDS), overdose deaths, recovery housing, and peer support: local data the Recovery Data Center would add."
+  },
+  {
+    "objectID": "states.html",
+    "href": "states.html",
+    "title": "Iowa vs States",
+    "section": "",
+    "text": "Recovery Data CenterSubstance use, need and recovery in Iowa\n  \n  Prototype\n  \n    Plain\n    Technical\n  \n\n\n\n\n\n\n\n\n\n\n  \n    50 states and DC\n    Where Iowa stands\n    Pick a measure and an age group. Darker states have higher rates. In the ranking, solid dots are states that are truly different from Iowa; hollow dots could be the same.\n    State small area estimates (hierarchical Bayes) with 95% credible intervals. Filled markers: SAMHSA's pairwise p value vs Iowa &lt; .05. Map classes are six equal-width bins over the range of state estimates.\n  \n  \n    Measure \n    Age group \n  \n  \n  \n    \n      Map\n      \n      \n    \n    \n      All states, ranked\n      \n        Iowa\n        Differs from Iowa\n        Similar to Iowa\n        U.S.\n      \n      \n    \n  \n  Show the table"
+  }
+]
