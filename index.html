@@ -6,33 +6,34 @@
   <meta name="theme-color" content="#102d3a">
   <meta name="description" content="Iowa substance use, treatment need, and recovery context from published NSDUH estimates.">
   <title>Iowa Recovery Data Center | NSDUH</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+  <a class="skip-link" href="#app">Skip to dashboard content</a>
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Iowa Recovery Data Center overview">
       <span class="brandmark" aria-hidden="true"><i></i><b></b><em></em></span>
       <span><strong>IOWA RECOVERY</strong><small>DATA CENTER</small></span>
     </a>
     <nav class="mainnav" aria-label="Dashboard sections">
-      <button class="navitem active" data-page="overview">Overview</button>
-      <button class="navitem" data-page="continuum">Continuum</button>
-      <button class="navitem" data-page="states">Iowa vs states</button>
-      <button class="navitem" data-page="trends">Trends</button>
-      <button class="navitem" data-page="regions">Iowa regions</button>
-      <button class="navitem" data-page="about">About</button>
+      <a class="navitem active" data-page="overview" href="#overview">Overview</a>
+      <a class="navitem" data-page="continuum" href="#continuum">Continuum</a>
+      <a class="navitem" data-page="states" href="#states">Iowa vs states</a>
+      <a class="navitem" data-page="trends" href="#trends">Trends</a>
+      <a class="navitem" data-page="regions" href="#regions">Iowa regions</a>
+      <a class="navitem" data-page="about" href="#about">About</a>
     </nav>
     <div class="mode-switch" role="group" aria-label="Detail level">
       <button id="plainMode" class="selected">Plain</button><button id="technicalMode">Technical</button>
     </div>
   </header>
-  <main id="app" aria-live="polite">
-    <div class="loading"><span class="spinner"></span>Loading published estimates…</div>
+  <main id="app" tabindex="-1">
+    <div class="loading" role="status"><span class="spinner"></span>Loading published estimates…</div>
   </main>
   <footer class="site-footer">
-    <span>IOWA RECOVERY DATA CENTER · NSDUH PROTOTYPE</span>
+    <span>IOWA RECOVERY DATA CENTER · NSDUH DASHBOARD</span>
     <span>Published aggregate estimates · no individual records</span>
   </footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
