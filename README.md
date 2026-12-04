@@ -40,12 +40,16 @@ python scripts/build_data.py --source-dir source_data --out-dir data
 ## What the dashboard includes
 
 - Overview and five-step prevention-to-recovery continuum
-- Interactive state estimate view with a tile map, Iowa rank, and published Iowa–U.S. significance label when its p-value table matched
-- Historical Iowa and U.S. estimates for outcome codes shared by the 1999–2019 and 2021–2024 state SAE files
-- Iowa’s seven 2021–2023 substate-region estimates as an interactive choropleth map and interval plot
-- Plain and technical display modes
+- Geographic state choropleth with Alaska and Hawaii insets, an Iowa highlight, a Midwest and U.S. benchmark, a ranked interval plot, and a data table with published tests against Iowa
+- Nine featured Iowa and U.S. trend charts, with measure and age filters and detailed data tables
+- Iowa’s seven 2021–2023 substate regions as a choropleth and interval plot with a statewide reference and published regional comparison tests
+- Plain and technical display modes, shareable selections, and redirects for bookmarked original pages
 
-The trend chart keeps the 2020 method break visible and does not draw a connecting line across it. Substate data are 2021–2023 and state estimates are primarily 2023–2024; those periods are not combined as if they were a single release.
+Trend points are placed at each pooled period’s midpoint. Lines break at the 2021 survey redesign, the 2015 binge drinking definition change, and missing periods. The historical substance use disorder series uses an earlier definition. Substate data are 2021–2023 and state estimates are primarily 2023–2024; those periods are not combined as if they were a single release.
+
+The U.S. map uses FIPS-linked Census cartographic boundaries from [US Atlas 3.0.1](https://github.com/topojson/us-atlas), projected using Albers USA with Alaska and Hawaii insets. The legend uses five equal-width bins within the current selection. Run `python scripts/build_state_map.py states-albers-10m.json` to regenerate the map from the [projected source](https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json). The upstream license is in `data/us-atlas-LICENSE.txt`.
+
+State p-values come from SAMHSA’s geographic comparison workbook, joined by table, age and period. Region estimates and tests are keyed by measure and age, including separately labeled ages 12–20 versions.
 
 The Iowa region map uses the seven Iowa polygons extracted from SAMHSA’s 2021–2023 national substate shapefile. The official archive is 61.58 MB; this repository keeps the Iowa GeoJSON subset needed for the map. SAMHSA documents the boundary file and attributes on its [shapefile description page](https://www.samhsa.gov/data/sites/default/files/reports/rpt56951/2023-sae-sub-region-shape-file/2023-sae-sub-region-shape-file.htm) and [2021–2023 substate release page](https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health/substate-releases/2021-2023).
 
