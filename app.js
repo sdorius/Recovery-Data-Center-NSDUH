@@ -65,43 +65,89 @@
       </section>`;
   }
   function continuum() {
-    const selection = currentParams().get("age");
-    const ages = Object.keys(D.state.ageLabels);
-    const filter = ages.includes(selection) ? selection : "";
-    const candidates = D.state.rows.filter(r => r.state === "Iowa");
-    const defaultAgeOrder = [0,4,5,1,2,3];
-    const rowsByMeasure = new Map();
-    for (const r of candidates) {
-      if (filter !== "" && +filter !== r.age) continue;
-      const current = rowsByMeasure.get(r.outcome);
-      if (!current || defaultAgeOrder.indexOf(r.age) < defaultAgeOrder.indexOf(current.age)) rowsByMeasure.set(r.outcome,r);
+    const requestedAge = currentParams().get("age");
+    const ages = [["","Headline"],["1","12–17"],["2","18–25"],["3","26+"],["0","12+"],["4","18+"],["5","12–20"]];
+    const age = ages.some(([value]) => value === requestedAge) ? requestedAge : "";
+    const headlineAgeOrder = [0,4,5,1,2,3];
+    const headlineRows = new Map();
+    const ageRows = new Map();
+    for (const row of D.state.rows) {
+      if (row.state !== "Iowa") continue;
+      const previous = headlineRows.get(row.outcome);
+      if (!previous || headlineAgeOrder.indexOf(row.age) < headlineAgeOrder.indexOf(previous.age)) {
+        headlineRows.set(row.outcome,row);
+      }
+      if (age !== "" && row.age === Number(age)) ageRows.set(row.outcome,row);
     }
-    const groups = ["Prevention","Use and risk exposure","Clinical need","Co-occurring need","Acute risk","Access to care"];
-    const blocks = groups.map(group => {
-      const rows = [...rowsByMeasure.values()].filter(r => (r.outcome.startsWith("SUI") ? "Acute risk" : r.group) === group).sort((a,b) => a.label.localeCompare(b.label));
-      if (!rows.length) return "";
-      const id = group === "Clinical need" ? ' id="clinical"' : group === "Access to care" ? ' id="access"' : "";
-      return `<section class="continuum-group"${id}><h2>${esc(group)}</h2><div class="measure-list">${rows.map(r => {
-        const {ia,us,p} = getBenchmark(r.outcome,r.age);
-        const {end,ticks} = tickScale(Math.max(ia.high ?? ia.estimate, us?.estimate ?? 0) * 1.08);
-        return `<article class="measure-row">
-          <div><h3>${esc(titleCase(r.label))}</h3><p class="data-note">${periodLabel(ia.period)} · Ages ${esc(ageLabel(r))}</p></div>
-          <div class="continuum-plot" role="img" aria-label="Iowa ${estimateText(ia)}, 95% interval ${intervalText(ia)}. U.S. ${estimateText(us)}.">
-            ${intervalTrack(ia,end,{estimate:us?.estimate},ticks)}${intervalAxis(ticks,end)}</div>
-          <p class="continuum-values"><strong>Iowa ${estimateText(ia)}</strong> <span>·</span> U.S. ${estimateText(us)}</p>
-          <p class="data-note">${esc(comparisonLabel(p,ia.estimate,us?.estimate))} vs. U.S.
-            <span class="technical"> · Iowa 95% interval ${intervalText(ia)} · p ${esc(pText(p))}</span></p>
-          <a href="#states?measure=${esc(r.outcome)}&amp;age=${r.age}">Compare states</a>
-        </article>`;
-      }).join("")}</div></section>`;
+    const groups = [
+      ["Prevention","Prevention context","How many people see great risk in substance use?"],
+      ["Use and risk exposure","Use and risk exposure","How many people use each substance?"],
+      ["Clinical need","Clinical need","How many meet criteria for a substance use disorder?","clinical"],
+      ["Co-occurring need","Co-occurring need","How common are mental health conditions and co-occurring disorders?"],
+      ["Acute risk","Acute risk","Suicidal thoughts and behavior"],
+      ["Access to care","Access to care","Who needs treatment, and who receives it?","access"],
+    ];
+    const outcomeGroup = row => row.outcome.startsWith("SUI") ? "Acute risk" : row.group;
+    const blocks = groups.map(([group,title,description,id]) => {
+      const rows = [...headlineRows.values()].filter(row => outcomeGroup(row) === group)
+        .sort((a,b) => a.label.localeCompare(b.label));
+      return `<section class="continuum-group"${id ? ` id="${id}"` : ""}>
+        <header class="continuum-stage"><h2>${title}</h2><p>${description}</p></header>
+        ${rows.map(row => continuumRow(row,age === "" ? row : ageRows.get(row.outcome),age)).join("")}
+      </section>`;
     }).join("");
-    root.innerHTML = `${pageHeader("Measures","From prevention to recovery","Compare Iowa and U.S. estimates by topic. Each measure has its own population and time period.")}
-      <div class="controls"><div class="control"><label for="continuumAge">Age group</label><select id="continuumAge">
-        ${toOption("", "Default age for each measure", filter)}${ages.map(age => toOption(age,D.state.ageLabels[age],filter)).join("")}</select></div></div>
-      <p class="data-note">The dot and solid line show Iowa’s estimate and 95% interval. The dashed marker shows the U.S. estimate. Each chart has its own percent scale.</p>
-      ${blocks || '<div class="empty">No estimates are available for this age group.</div>'}
-      <section class="continuum-group" id="recovery"><h2>Recovery</h2>${recoveryBenchmark()}</section>`;
-    changeFilter("continuumAge", value => setParams({age:value}), continuum);
+    root.innerHTML = `<div class="continuum-page">
+      ${pageHeader("All measures","From prevention to recovery","Scan one measure per row. The flag on the right shows how Iowa compares with the United States.")}
+      <div class="continuum-controls">
+        <div role="group" aria-labelledby="continuumAgeLabel">
+          <div class="continuum-control-label" id="continuumAgeLabel">Age group</div>
+          <div class="continuum-age-options">${ages.map(([value,label]) =>
+            `<button type="button" data-continuum-age="${value}" aria-pressed="${String(value === age)}">${label}</button>`).join("")}</div>
+        </div>
+        <div class="legend continuum-legend"><span><i class="continuum-key-iowa"></i>Iowa (95% interval as bar)</span><span><i class="continuum-key-us"></i>United States</span></div>
+      </div>
+      <p class="data-note continuum-note">Each row has its own percentage scale. Flags use SAMHSA’s published tests at p &lt; 0.05.</p>
+      ${blocks}
+      <section class="continuum-group" id="recovery">
+        <header class="continuum-stage"><h2>Recovery</h2><p>Who considers themselves in recovery?</p></header>
+        ${recoveryBenchmark()}
+      </section></div>`;
+    $$(".continuum-age-options button").forEach(button => button.addEventListener("click",() => {
+      const value = button.dataset.continuumAge;
+      if (value === age) return;
+      setParams({age:value});
+      continuum();
+      $(`[data-continuum-age="${value}"]`).focus({preventScroll:true});
+    }));
+  }
+
+  function continuumRow(headline, row, age) {
+    const label = esc(titleCase(headline.label));
+    if (!row) {
+      return `<article class="continuum-row"><div class="continuum-label"><h3>${label}</h3>
+        <small>Ages ${esc(D.state.ageLabels[age])}</small></div>
+        <p class="continuum-unavailable">No published estimate for this age group.</p>
+        <span class="continuum-values">—</span>
+        <div class="continuum-result"><span class="continuum-flag untested">Not published</span></div>
+      </article>`;
+    }
+    const {ia,us,p} = getBenchmark(row.outcome,row.age);
+    const {end} = tickScale(Math.max(ia.high ?? ia.estimate,us?.estimate ?? 0) * 1.08,1);
+    const result = comparisonLabel(p,ia.estimate,us?.estimate);
+    const status = p == null ? "untested" : p >= .05 ? "similar" : ia.estimate > us.estimate ? "higher" : "lower";
+    const interval = intervalText(ia);
+    return `<article class="continuum-row">
+      <div class="continuum-label"><h3>${label}</h3><small>${periodLabel(ia.period)} · Ages ${esc(ageLabel(row))}</small></div>
+      <div class="continuum-plot" role="img" aria-label="Iowa ${estimateText(ia)} with 95% interval ${interval}. United States ${estimateText(us)}. Scale 0 to ${end}%."
+        title="Iowa ${estimateText(ia)} (95% interval ${interval}); United States ${estimateText(us)}.">
+        ${intervalTrack(ia,end,{estimate:us?.estimate})}<span class="continuum-scale" aria-hidden="true">${end}%</span>
+      </div>
+      <div class="continuum-values"><strong>${estimateText(ia)}</strong><small>U.S. ${estimateText(us)}</small>
+        <small class="technical">${interval}</small></div>
+      <div class="continuum-result"><span class="continuum-flag ${status}">${esc(result)}</span>
+        ${p == null ? "" : `<small class="technical">p ${esc(pText(p))}</small>`}
+        <a href="#states?measure=${esc(row.outcome)}&amp;age=${row.age}">Compare states →</a></div>
+    </article>`;
   }
   function recoveryBenchmark() {
     const rec = D.recovery;
